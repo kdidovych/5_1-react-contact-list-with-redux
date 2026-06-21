@@ -1,17 +1,19 @@
 import {CONTACT_ACTION_TYPES} from "../actions/actionTypes.js";
 
-const initialState = [];
+const initialState = {
+    items: []
+};
 
 export default function contactsReducer(state = initialState, {type, payload}) {
     switch (type) {
         case CONTACT_ACTION_TYPES.GET:
-            return payload;
+            return {items: payload};
         case CONTACT_ACTION_TYPES.ADD:
-            return [...state, payload];
+            return {items: [...state.items, payload]};
         case CONTACT_ACTION_TYPES.EDIT:
-            return state.map((contact) => contact.id === payload.id ? payload : contact);
+            return {items: state.items.map((contact) => contact.id === payload.id ? payload : contact)};
         case CONTACT_ACTION_TYPES.DELETE:
-            return state.filter(({id}) => id !== payload);
+            return {items: state.items.filter(({id}) => id !== payload)};
         default:
             return state;
     }

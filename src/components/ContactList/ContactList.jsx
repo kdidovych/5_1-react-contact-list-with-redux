@@ -38,13 +38,12 @@ function ContactList({contacts, setEditableContact, getContacts}) {
 }
 
 const mapStateToProps = (state) => {
-    console.log(state);
     return {
-        contacts: state.contacts
+        contacts: state.contacts.items
     };
 };
-const mapActionsToProps = {
+const mapDispatchToProps = {
     setEditableContact,
     getContacts
 }
-export default connect(mapStateToProps, mapActionsToProps)(ContactList);
+export default connect(mapStateToProps, mapDispatchToProps)(ContactList);
